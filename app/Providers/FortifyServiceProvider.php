@@ -19,6 +19,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Validation\ValidationException;
 use Laravel\Fortify\Actions\AttemptToAuthenticate;
 use Laravel\Fortify\Actions\CanonicalizeUsername;
 use Laravel\Fortify\Actions\EnsureLoginIsNotThrottled;
@@ -122,6 +123,15 @@ class FortifyServiceProvider extends ServiceProvider
             return $request->routeIs('verification.send')
                 ? Limit::perMinute(1)->by($request->user()->getKey())
                 : Limit::perMinute(6)->by($request->user()->getKey());
+        });
+
+        // Five attempts a minute per member, refused with a form error rather than a bare 429.
+        RateLimiter::for('confirm-password', function (Request $request): Limit {
+            return Limit::perMinute(5)
+                ->by($request->user()->getKey())
+                ->response(fn (Request $request, array $headers): never => throw ValidationException::withMessages([
+                    'password' => __('auth.confirm-password.status.throttled', ['seconds' => $headers['Retry-After']]),
+                ]));
         });
 
         RateLimiter::for('passkeys', function (Request $request): Limit {
