@@ -49,3 +49,22 @@ it('locks out password confirmation after five wrong attempts', function () {
         ->assertSessionHasNoErrors()
         ->assertSessionHas('auth.password_confirmed_at');
 });
+
+it('keeps explaining the lockout to further attempts', function () {
+    $this->freezeTime();
+    $user = User::factory()->create();
+
+    foreach (range(1, 5) as $attempt) {
+        $this->actingAs($user)->post(route('password.confirm.store'), ['password' => 'wrong-password']);
+    }
+
+    $this->travel(10)->seconds();
+
+    foreach (range(1, 3) as $attempt) {
+        $this->actingAs($user)
+            ->post(route('password.confirm.store'), ['password' => 'password'])
+            ->assertRedirect()
+            ->assertSessionHasErrors(['password' => __('auth.confirm-password.status.throttled', ['seconds' => 50])])
+            ->assertSessionMissing('auth.password_confirmed_at');
+    }
+});
