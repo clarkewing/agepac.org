@@ -68,3 +68,21 @@ it('keeps explaining the lockout to further attempts', function () {
             ->assertSessionMissing('auth.password_confirmed_at');
     }
 });
+
+it("explains the lockout in the member's chosen language", function () {
+    $this->freezeTime();
+    $user = User::factory()->create();
+
+    foreach (range(1, 6) as $attempt) {
+        // The locale outlives each test request; a real one boots with the default.
+        app()->setLocale('en');
+
+        $response = $this->actingAs($user)
+            ->withSession(['locale' => 'fr'])
+            ->post(route('password.confirm.store'), ['password' => 'wrong-password']);
+    }
+
+    $response->assertSessionHasErrors([
+        'password' => __('auth.confirm-password.status.throttled', ['seconds' => 60], 'fr'),
+    ]);
+});
