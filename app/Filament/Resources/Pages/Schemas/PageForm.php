@@ -22,13 +22,11 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\HtmlString;
 
-use function Illuminate\Support\enum_value;
-
 class PageForm
 {
     public static function configure(Schema $schema): Schema
     {
-        $format = fn (Get $get): ?PageFormat => PageFormat::tryFrom((string) enum_value($get('format')));
+        $format = fn (Get $get): ?PageFormat => $get->enum('format', PageFormat::class, isNullable: true);
 
         return $schema
             ->columns(['lg' => 1, 'xl' => 5, '2xl' => 3])
@@ -87,12 +85,12 @@ class PageForm
                             ->options(PageFormat::class)
                             ->default(PageFormat::MARKDOWN)
                             ->live()
-                            ->afterStateUpdated(function (mixed $state, Get $get, Set $set): void {
+                            ->afterStateUpdated(function (Get $get, Set $set) use ($format): void {
                                 if (blank($body = $get('body'))) {
                                     return;
                                 }
 
-                                $set('body', match (PageFormat::tryFrom((string) enum_value($state))) {
+                                $set('body', match ($format($get)) {
                                     PageFormat::MARKDOWN => resolve(GutenbergConverter::class)->toMarkdown($body),
                                     PageFormat::HTML => resolve(PageRenderer::class)->renderBody(PageFormat::MARKDOWN, $body)->toHtml(),
                                     default => $body,
