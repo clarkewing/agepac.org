@@ -126,6 +126,29 @@ return [
         ],
     ],
 
+    'governing-body' => [
+        'label' => 'Governing body',
+    ],
+    'member' => [
+        'label' => 'Member',
+    ],
+    'position' => [
+        'label' => 'Position',
+    ],
+    'job' => [
+        'label' => 'Job',
+        'placeholder' => 'OPL Air France',
+    ],
+    'linkedin-url' => [
+        'label' => 'LinkedIn profile',
+    ],
+    'bio' => [
+        'label' => 'Bio',
+    ],
+    'photo' => [
+        'label' => 'Photo',
+    ],
+
     'badge' => [
         'label' => 'Badge',
     ],

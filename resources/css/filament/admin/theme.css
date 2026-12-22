@@ -2,3 +2,24 @@
 
 @source '../../../../app/Filament/**/*';
 @source '../../../../resources/views/filament/**/*';
+
+/* Shows where the face goes while cropping a photo for the public team page, in place of the usual grid. */
+.mandate-photo-upload :is(.cropper-dashed, .cropper-center) {
+    display: none;
+}
+
+.mandate-photo-upload .cropper-crop-box::after {
+    position: absolute;
+    inset: 0;
+    background: center / 100% 100% no-repeat;
+    content: '';
+    pointer-events: none;
+}
+
+.mandate-photo-upload-board .cropper-crop-box::after {
+    background-image: url('./crop-guides/board.svg');
+}
+
+.mandate-photo-upload-council .cropper-crop-box::after {
+    background-image: url('./crop-guides/council.svg');
+}

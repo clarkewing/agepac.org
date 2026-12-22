@@ -64,12 +64,12 @@ it('groups the navigation in the session locale', function (string $locale, arra
     'english' => ['en', [
         '' => ['Dashboard'],
         'Content' => ['Pages', 'Navigation'],
-        'Association' => ['Users'],
+        'Association' => ['Users', 'Governance'],
     ]],
     'french' => ['fr', [
         '' => ['Tableau de bord'],
         'Contenu' => ['Pages', 'Navigation'],
-        'Association' => ['Utilisateurs'],
+        'Association' => ['Utilisateurs', 'Gouvernance'],
     ]],
 ]);
 

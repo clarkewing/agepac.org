@@ -126,6 +126,29 @@ return [
         ],
     ],
 
+    'governing-body' => [
+        'label' => 'Instance',
+    ],
+    'member' => [
+        'label' => 'Membre',
+    ],
+    'position' => [
+        'label' => 'Poste',
+    ],
+    'job' => [
+        'label' => 'Emploi',
+        'placeholder' => 'OPL Air France',
+    ],
+    'linkedin-url' => [
+        'label' => 'Profil LinkedIn',
+    ],
+    'bio' => [
+        'label' => 'Bio',
+    ],
+    'photo' => [
+        'label' => 'Photo',
+    ],
+
     'badge' => [
         'label' => 'Badge',
     ],
