@@ -73,31 +73,45 @@ it('passes attributes through to its root element', function () {
 */
 
 it('reveals the done slot once the countdown reaches zero', function () {
-    countdownPage(now()->addSeconds(3)->getTimestamp());
+    countdownPage(seconds: 3);
 
-    visit('/countdown')
-        ->assertSee('seconds')
-        ->assertDontSee('You can try again now.')
-        ->assertSee('You can try again now.') // Automatically waits for the text to appear
+    $page = visit('/countdown')
+        ->assertSee('3 seconds')
+        ->assertDontSee('You can try again now.');
+
+    $page->script('secondsElapsed = 1');
+
+    $page->assertSee('2 seconds') // Automatically waits for the text to appear
+        ->assertDontSee('You can try again now.');
+
+    $page->script('secondsElapsed = 3');
+
+    $page->assertSee('You can try again now.')
         ->assertDontSee('seconds')
         ->assertNoJavaScriptErrors();
 });
 
 it('switches from minutes to seconds as it counts down', function () {
-    // 62 seconds left reads "2 minutes"; a few ticks later, "59 seconds".
-    countdownPage(now()->addSeconds(62)->getTimestamp());
+    countdownPage(seconds: 62);
 
-    visit('/countdown')
-        ->assertSee('2 minutes')
-        ->assertSee('59 seconds') // Automatically waits for the text to appear
+    $page = visit('/countdown')
+        ->assertSee('2 minutes');
+
+    $page->script('secondsElapsed = 3');
+
+    $page->assertSee('59 seconds') // Automatically waits for the text to appear
         ->assertNoJavaScriptErrors();
 });
 
 it('formats the live duration in the current locale', function () {
-    countdownPage(now()->addSeconds(62)->getTimestamp(), locale: 'fr');
+    countdownPage(seconds: 62, locale: 'fr');
 
-    visit('/countdown')
-        ->assertSee('59 secondes')
+    $page = visit('/countdown')
+        ->assertSee('2 minutes');
+
+    $page->script('secondsElapsed = 3');
+
+    $page->assertSee('59 secondes') // Automatically waits for the text to appear
         ->assertNoJavaScriptErrors();
 });
 
@@ -110,19 +124,29 @@ it('formats the live duration in the current locale', function () {
 /**
  * Serve a page with a countdown on it, inside the auth layout so Alpine and
  * the countdown component's script are loaded.
+ *
+ * The browser's clock stands still until a test sets `secondsElapsed`, so that
+ * a slow page load can't use up the countdown before the first assertion.
  */
-function countdownPage(int $until, string $locale = 'en'): void
+function countdownPage(int $seconds, string $locale = 'en'): void
 {
-    Route::get('/countdown', function () use ($until, $locale): string {
+    $now = now()->getTimestamp();
+
+    Route::get('/countdown', function () use ($now, $seconds, $locale): string {
         app()->setLocale($locale);
 
         return Blade::render(<<<'BLADE'
             <x-layouts::auth>
+                <script>
+                    window.secondsElapsed = 0;
+                    Date.now = () => ({{ $now }} + window.secondsElapsed) * 1000;
+                </script>
+
                 <x-countdown :$until>
                     Try again in :countdown.
                     <x-slot:done>You can try again now.</x-slot:done>
                 </x-countdown>
             </x-layouts::auth>
-            BLADE, ['until' => $until]);
+            BLADE, ['now' => $now, 'until' => $now + $seconds]);
     })->middleware('web');
 }
