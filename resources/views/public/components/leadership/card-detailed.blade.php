@@ -12,20 +12,42 @@
     }
 @endphp
 
+{{--
+    Photos are framed for a 4:3 landscape source of at least 1600x1200, with the
+    face centered and the eyes about 35% down. On mobile the photo is enlarged from
+    its left edge, which moves the face right and clears room for the name; from
+    `sm` up the same photo is cropped to a centered portrait.
+--}}
 <li>
-    <div class="space-y-4 sm:grid sm:grid-cols-3 sm:gap-6 sm:space-y-0 lg:gap-8">
-        <div class="aspect-3/2 sm:aspect-3/4">
-            <img class="size-full rounded-lg object-cover object-top shadow-lg" src="{{ $photo }}" alt="{{ $name }}" />
+    <div class="relative space-y-4 sm:grid sm:grid-cols-3 sm:gap-6 sm:space-y-0 lg:gap-8">
+        <div class="relative aspect-4/3 overflow-hidden rounded-lg shadow-lg sm:aspect-3/4">
+            <img
+                class="size-full object-cover object-top max-sm:origin-[0%_22%] max-sm:scale-128 max-sm:object-[50%_20%]"
+                src="{{ $photo }}"
+                alt="{{ $name }}"
+            />
+            <div
+                class="absolute inset-0 bg-linear-to-t from-black/50 to-transparent to-45% sm:hidden"
+                aria-hidden="true"
+            ></div>
+            <div
+                class="absolute inset-0 bg-linear-to-r from-black/70 via-black/45 via-40% to-transparent to-80% sm:hidden"
+                aria-hidden="true"
+            ></div>
         </div>
         <div class="sm:col-span-2">
             <div class="space-y-4">
-                <div class="text-lg leading-6 font-medium">
-                    <h3 class="mb-1">{{ $name }}</h3>
-                    <p class="text-shiraz-600">{{ $title }}</p>
-                    <p class="text-base text-gray-600">
-                        {{ $promotion }}
+                <div class="text-lg leading-6 font-medium max-sm:absolute max-sm:inset-x-0 max-sm:top-0 max-sm:flex max-sm:aspect-4/3 max-sm:flex-col max-sm:justify-end max-sm:pr-[30%] max-sm:pb-4 max-sm:pl-4 max-sm:text-white max-sm:text-shadow-xs">
+                    <h3 class="mb-1 max-sm:mb-1.5 max-sm:flex max-sm:flex-wrap max-sm:items-baseline max-sm:gap-x-2 max-sm:gap-y-0.5 max-sm:font-semibold">
+                        {{ $name }}
+                        <span class="text-xs font-medium whitespace-nowrap text-white/80 sm:hidden">{{ $promotion }}</span>
+                    </h3>
+                    <p class="max-sm:text-sm max-sm:leading-5 max-sm:font-semibold sm:text-shiraz-600">{{ $title }}</p>
+                    <p @class(['text-sm text-white/80 max-sm:mt-1 max-sm:leading-5 sm:text-base sm:text-gray-600', 'max-sm:hidden' => blank($job ?? null)])>
+                        <span class="max-sm:hidden">{{ $promotion }}</span>
                         @if ($job ?? null)
-                            – {{ $job }}
+                            <span class="max-sm:hidden">–</span>
+                            {{ $job }}
                         @endif
                     </p>
                 </div>
