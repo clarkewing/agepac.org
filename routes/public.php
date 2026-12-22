@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\PagesController;
+use App\Http\Controllers\PublicPageController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'public.welcome')->name('home');
@@ -8,8 +9,8 @@ Route::view('/', 'public.welcome')->name('home');
 Route::view('epl/selection', 'public.selection')->name('epl.selection');
 Route::view('epl/training', 'public.training')->name('epl.training');
 
-Route::view('association', 'public.about')->name('association.about');
-Route::view('association/team', 'public.team')->name('association.team');
+Route::get('association', [PublicPageController::class, 'about'])->name('association.about');
+Route::get('association/team', [PublicPageController::class, 'team'])->name('association.team');
 
 Route::view('contact', 'public.contact')->name('contact');
 Route::view('press', 'public.press')->name('press');

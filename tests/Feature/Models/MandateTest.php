@@ -34,6 +34,15 @@ describe('sorting', function () {
     });
 });
 
+it('lists the members of a governing body in order', function () {
+    $second = Mandate::factory()->create(['sort_order' => 2]);
+    $first = Mandate::factory()->create(['sort_order' => 1]);
+    Mandate::factory()->council()->create();
+
+    expect(Mandate::ofGoverningBody(GoverningBody::BOARD)->pluck('id')->all())
+        ->toBe([$first->id, $second->id]);
+});
+
 describe('photos', function () {
     beforeEach(fn () => Storage::fake(Mandate::PHOTO_DISK));
 
