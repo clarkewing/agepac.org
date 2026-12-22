@@ -22,11 +22,18 @@ class PageResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentText;
 
+    protected static ?int $navigationSort = 1;
+
     protected static ?string $recordTitleAttribute = 'title';
 
     public static function getModelLabel(): string
     {
         return __('admin.pages.label');
+    }
+
+    public static function getNavigationGroup(): string
+    {
+        return __('admin.groups.content');
     }
 
     public static function form(Schema $schema): Schema

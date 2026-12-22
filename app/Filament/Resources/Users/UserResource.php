@@ -19,11 +19,18 @@ class UserResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUsers;
 
+    protected static ?int $navigationSort = 1;
+
     protected static ?string $recordTitleAttribute = 'name';
 
     public static function getModelLabel(): string
     {
         return __('admin.users.label');
+    }
+
+    public static function getNavigationGroup(): string
+    {
+        return __('admin.groups.association');
     }
 
     public static function form(Schema $schema): Schema

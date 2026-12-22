@@ -13,6 +13,11 @@ return [
     |
     */
 
+    'groups' => [
+        'content' => 'Content',
+        'association' => 'Association',
+    ],
+
     'pages' => [
         'label' => 'page',
         'create' => [
