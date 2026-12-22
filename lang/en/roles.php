@@ -14,7 +14,7 @@ return [
 
     'admin' => [
         'name' => 'Administrator',
-        'description' => 'Full access to manage members, pages, and navigation in the admin area.',
+        'description' => 'Full access to manage members, pages, navigation, and governance in the admin area.',
     ],
 
 ];

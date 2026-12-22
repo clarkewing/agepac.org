@@ -14,7 +14,7 @@ return [
 
     'admin' => [
         'name' => 'Administrateur',
-        'description' => 'Gestion complète des membres, des pages et de la navigation dans l’espace d’administration.',
+        'description' => 'Gestion complète des membres, des pages, de la navigation et de la gouvernance dans l’espace d’administration.',
     ],
 
 ];

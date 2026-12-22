@@ -13,6 +13,11 @@ return [
     |
     */
 
+    'groups' => [
+        'content' => 'Content',
+        'association' => 'Association',
+    ],
+
     'pages' => [
         'label' => 'page',
         'create' => [
@@ -81,6 +86,43 @@ return [
         ],
         'locations' => [
             'sidebar' => 'Sidebar',
+        ],
+    ],
+
+    'mandates' => [
+        'label' => 'member',
+        'title' => 'Governance',
+        'create' => [
+            'title' => 'Add a member',
+            'submit' => 'Add',
+            'create_another' => 'Add & add another',
+            'success' => 'Member added.',
+        ],
+        'actions' => [
+            'remove' => [
+                'label' => 'Remove',
+                'success' => 'Member removed.',
+                'modal' => [
+                    'heading' => 'Remove :name from governance?',
+                    'description' => 'Their user account will not be deleted.',
+                ],
+            ],
+        ],
+        'sections' => [
+            'position' => 'Details',
+        ],
+        'help' => [
+            'member' => 'The name and class shown on the site come from this account.',
+            'position' => 'Shown on the site exactly as written, such as “Secrétaire Général adjointe” or “Ancien Président 2020‑2023”.',
+        ],
+        'photo' => [
+            'too_small' => 'The cropped photo must be at least :width × :height pixels. Crop less tightly, or use a larger photo.',
+            'too_large' => 'The cropped photo must be at most :side pixels on each side. Crop more tightly, or use a smaller photo.',
+            'wrong_type' => 'The photo must be a JPEG, PNG or WebP image.',
+            'guide' => [
+                'board' => 'Landscape photo, at least 1600 × 1200 pixels once cropped. Fit the head in the oval with the eyes on the line. The yellow frame is what mobile shows, with the name at the bottom left; the blue frame is what desktop shows.',
+                'council' => 'At least 400 × 400 pixels once cropped. Fit the head in the oval; whatever is outside the circle is trimmed.',
+            ],
         ],
     ],
 

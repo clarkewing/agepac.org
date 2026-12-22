@@ -20,6 +20,8 @@ class MenuBuilder
         return FilamentMenuBuilderPlugin::make()
             ->navigationLabel(fn (): string => __('admin.nav.title'))
             ->navigationIcon('heroicon-o-bars-3')
+            ->navigationGroup(fn (): string => __('admin.groups.content'))
+            ->navigationSort(2)
             ->addLocations([
                 'sidebar' => __('admin.nav.locations.sidebar'),
             ])

@@ -13,6 +13,11 @@ return [
     |
     */
 
+    'groups' => [
+        'content' => 'Contenu',
+        'association' => 'Association',
+    ],
+
     'pages' => [
         'label' => 'page',
         'create' => [
@@ -81,6 +86,43 @@ return [
         ],
         'locations' => [
             'sidebar' => 'Barre latérale',
+        ],
+    ],
+
+    'mandates' => [
+        'label' => 'membre',
+        'title' => 'Gouvernance',
+        'create' => [
+            'title' => 'Ajouter un membre',
+            'submit' => 'Ajouter',
+            'create_another' => 'Ajouter puis en ajouter un autre',
+            'success' => 'Membre ajouté.',
+        ],
+        'actions' => [
+            'remove' => [
+                'label' => 'Retirer',
+                'success' => 'Membre retiré.',
+                'modal' => [
+                    'heading' => 'Retirer :name de la gouvernance ?',
+                    'description' => 'Son compte utilisateur ne sera pas supprimé.',
+                ],
+            ],
+        ],
+        'sections' => [
+            'position' => 'Informations',
+        ],
+        'help' => [
+            'member' => 'Le nom et la promotion affichés sur le site proviennent de ce compte.',
+            'position' => 'Affiché tel quel sur le site, par exemple « Secrétaire Général adjointe » ou « Ancien Président 2020‑2023 ».',
+        ],
+        'photo' => [
+            'too_small' => 'La photo recadrée doit faire au moins :width × :height pixels. Recadrez moins serré ou choisissez une photo plus grande.',
+            'too_large' => 'La photo recadrée doit faire au plus :side pixels de côté. Recadrez plus serré ou choisissez une photo plus petite.',
+            'wrong_type' => 'La photo doit être une image JPEG, PNG ou WebP.',
+            'guide' => [
+                'board' => 'Photo en paysage, d’au moins 1600 × 1200 pixels une fois recadrée. Placez la tête dans l’ovale, les yeux sur la ligne. Le cadre jaune montre ce qui est visible sur mobile, avec le nom en bas à gauche ; le cadre bleu, ce qui est visible sur ordinateur.',
+                'council' => 'Au moins 400 × 400 pixels une fois recadrée. Placez la tête dans l’ovale ; ce qui dépasse du cercle est coupé.',
+            ],
         ],
     ],
 

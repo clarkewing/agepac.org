@@ -26,6 +26,7 @@ class AuthServiceProvider extends ServiceProvider
         'users:manage',
         'pages:manage',
         'navigation:manage',
+        'governance:manage',
     ];
 
     /**
@@ -57,6 +58,7 @@ class AuthServiceProvider extends ServiceProvider
             'users:approve',
             'pages:manage',
             'navigation:manage',
+            'governance:manage',
             'perfos:admin',
             'escales:admin',
         ]);

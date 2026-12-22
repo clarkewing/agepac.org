@@ -23,9 +23,9 @@ it('translates its name and description for the current locale', function () {
 
     app()->setLocale('en');
     expect($role->name)->toBe('Administrator')
-        ->and($role->description)->toBe('Full access to manage members, pages, and navigation in the admin area.');
+        ->and($role->description)->toBe('Full access to manage members, pages, navigation, and governance in the admin area.');
 
     app()->setLocale('fr');
     expect($role->name)->toBe('Administrateur')
-        ->and($role->description)->toBe('Gestion complète des membres, des pages et de la navigation dans l’espace d’administration.');
+        ->and($role->description)->toBe('Gestion complète des membres, des pages, de la navigation et de la gouvernance dans l’espace d’administration.');
 });

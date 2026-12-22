@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <clipPath id="circle"><circle cx="200" cy="200" r="197"/></clipPath>
+    <g id="face" clip-path="url(#circle)">
+      <ellipse cx="200" cy="175" rx="88" ry="116"/>
+      <path d="M158 278v14c0 18-15 26-40 35-42 16-78 32-82 78M242 278v14c0 18 15 26 40 35 42 16 78 32 82 78"/>
+    </g>
+  </defs>
+  <!-- Trimmed. -->
+  <path fill="#000" fill-opacity=".45" fill-rule="evenodd" d="M0 0h400v400H0zM200 2a198 198 0 1 0 0 396 198 198 0 0 0 0-396z"/>
+  <circle cx="200" cy="200" r="198" stroke="#fff" stroke-width="2"/>
+  <!-- The face, outlined so it shows on any photo. -->
+  <use href="#face" stroke="#000" stroke-opacity=".35" stroke-width="4"/>
+  <use href="#face" stroke="#fff" stroke-width="1.5"/>
+  <path stroke="#fff" stroke-width="1.25" stroke-linecap="round" stroke-dasharray="1 4" d="M118 175h164"/>
+</svg>
