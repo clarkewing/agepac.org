@@ -17,7 +17,7 @@
             );
         "
     ></div>
-    <div class="bg-universe absolute inset-0.5 rounded-md"></div>
+    <div class="absolute inset-0.5 rounded-md bg-universe"></div>
     <span
         class="relative bg-clip-text text-base font-semibold text-transparent"
         style="

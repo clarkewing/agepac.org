@@ -94,7 +94,7 @@
                             <div class="mt-1 flex justify-center">
                                 <a
                                     href="{{ route('dashboard') }}"
-                                    class="text-vermilion-400 hover:text-vermilion-500 flex items-center px-2"
+                                    class="flex items-center px-2 text-vermilion-400 hover:text-vermilion-500"
                                 >
                                     <x-heroicon-o-user-circle class="h-5 w-5 shrink-0" />
                                     <span class="ml-2">Espace Membres</span>

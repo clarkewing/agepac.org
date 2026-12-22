@@ -4,7 +4,7 @@
 
 <div class="relative overflow-hidden rounded-2xl pt-64 pb-10 shadow-xl">
     <img class="absolute inset-0 h-full w-full object-cover object-top" src="{{ $photo }}" alt="{{ $alt }}" />
-    <div class="bg-wedgewood-500 absolute inset-0 opacity-60 mix-blend-multiply"></div>
+    <div class="absolute inset-0 bg-wedgewood-500 opacity-60 mix-blend-multiply"></div>
     <div class="absolute inset-0 bg-linear-to-t from-cyan-700 opacity-90"></div>
     <div class="relative px-8">
         <blockquote class="mt-16">

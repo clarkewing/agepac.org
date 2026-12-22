@@ -7,7 +7,7 @@
 @endphp
 
 <x-public::layout>
-    <x-slot name="header" class="bg-universe relative" raw>
+    <x-slot name="header" class="relative bg-universe" raw>
         <div>
             <div class="absolute inset-x-0 top-0 z-10">
                 <div class="relative mx-auto max-w-7xl">
@@ -16,7 +16,7 @@
             </div>
 
             <main>
-                <div class="bg-universe relative">
+                <div class="relative bg-universe">
                     <div class="absolute inset-x-0 bottom-0 lg:top-0 lg:h-full">
                         <div class="h-full w-full lg:grid lg:grid-cols-2">
                             <div class="h-full lg:relative lg:col-start-2">
@@ -27,11 +27,11 @@
                                 />
                                 <div
                                     aria-hidden="true"
-                                    class="from-universe absolute inset-x-0 top-0 h-32 bg-linear-to-b lg:inset-y-0 lg:left-0 lg:h-full lg:w-32 lg:bg-linear-to-r xl:w-44"
+                                    class="absolute inset-x-0 top-0 h-32 bg-linear-to-b from-universe lg:inset-y-0 lg:left-0 lg:h-full lg:w-32 lg:bg-linear-to-r xl:w-44"
                                 ></div>
                                 <div
                                     aria-hidden="true"
-                                    class="from-universe absolute inset-x-0 bottom-0 h-12 bg-linear-to-t"
+                                    class="absolute inset-x-0 bottom-0 h-12 bg-linear-to-t from-universe"
                                 ></div>
                             </div>
                         </div>

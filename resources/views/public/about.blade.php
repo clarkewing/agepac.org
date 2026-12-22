@@ -218,7 +218,7 @@
             class="group mx-auto block max-w-md px-4 sm:max-w-3xl sm:px-6 lg:max-w-7xl lg:px-8"
             href="{{ route('public.association.team') }}"
         >
-            <div class="bg-dandelion-500 group-hover:bg-dandelion-400 relative overflow-hidden rounded-2xl px-6 py-10 shadow-xl sm:px-12 sm:py-20">
+            <div class="relative overflow-hidden rounded-2xl bg-dandelion-500 px-6 py-10 shadow-xl group-hover:bg-dandelion-400 sm:px-12 sm:py-20">
                 <div aria-hidden="true" class="absolute inset-0 -mt-72 sm:-mt-32 md:mt-0">
                     <svg class="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 1463 360">
                         <path class="text-dandelion-300/40" fill="currentColor" d="M-82.673 72l1761.849 472.086-134.327 501.315-1761.85-472.086z" />
@@ -234,21 +234,21 @@
                     <div class="mt-12 justify-center -space-y-4 md:space-y-0 md:-space-x-3 lg:flex">
                         <div class="justify-center -space-y-4 sm:flex sm:space-y-0 sm:-space-x-3">
                             <div class="flex justify-center -space-x-3">
-                                <div class="ring-dandelion-500 relative inline-block h-16 w-16 flex-none overflow-hidden rounded-full ring-4 md:h-20 md:w-20">
+                                <div class="relative inline-block h-16 w-16 flex-none overflow-hidden rounded-full ring-4 ring-dandelion-500 md:h-20 md:w-20">
                                     <img
                                         class="h-full w-full object-cover"
                                         src="{{ asset('media/leadership/hugo-clarke-wing.jpg') }}"
                                         alt="Hugo Clarke-Wing"
                                     />
                                 </div>
-                                <div class="ring-dandelion-500 relative inline-block h-16 w-16 flex-none overflow-hidden rounded-full ring-4 md:h-20 md:w-20">
+                                <div class="relative inline-block h-16 w-16 flex-none overflow-hidden rounded-full ring-4 ring-dandelion-500 md:h-20 md:w-20">
                                     <img
                                         class="h-full w-full object-cover"
                                         src="{{ asset('media/leadership/jeff-mhanna.jpg') }}"
                                         alt="Jeff Mhanna"
                                     />
                                 </div>
-                                <div class="ring-dandelion-500 relative inline-block h-16 w-16 flex-none overflow-hidden rounded-full ring-4 md:h-20 md:w-20">
+                                <div class="relative inline-block h-16 w-16 flex-none overflow-hidden rounded-full ring-4 ring-dandelion-500 md:h-20 md:w-20">
                                     <img
                                         class="h-full w-full object-cover"
                                         src="{{ asset('media/leadership/adrian-lucq-bibiloni.jpg') }}"
@@ -257,28 +257,28 @@
                                 </div>
                             </div>
                             <div class="flex justify-center -space-x-3">
-                                <div class="ring-dandelion-500 relative inline-block h-16 w-16 flex-none overflow-hidden rounded-full ring-4 md:h-20 md:w-20">
+                                <div class="relative inline-block h-16 w-16 flex-none overflow-hidden rounded-full ring-4 ring-dandelion-500 md:h-20 md:w-20">
                                     <img
                                         class="h-full w-full object-cover"
                                         src="{{ asset('media/leadership/slim-khouadja.jpg') }}"
                                         alt="Slim Khouadja"
                                     />
                                 </div>
-                                <div class="ring-dandelion-500 relative inline-block h-16 w-16 flex-none overflow-hidden rounded-full ring-4 md:h-20 md:w-20">
+                                <div class="relative inline-block h-16 w-16 flex-none overflow-hidden rounded-full ring-4 ring-dandelion-500 md:h-20 md:w-20">
                                     <img
                                         class="h-full w-full object-cover"
                                         src="{{ asset('media/leadership/marek-madl.jpg') }}"
                                         alt="Marek Mádl"
                                     />
                                 </div>
-                                <div class="ring-dandelion-500 relative inline-block h-16 w-16 flex-none overflow-hidden rounded-full ring-4 md:h-20 md:w-20">
+                                <div class="relative inline-block h-16 w-16 flex-none overflow-hidden rounded-full ring-4 ring-dandelion-500 md:h-20 md:w-20">
                                     <img
                                         class="h-full w-full object-cover"
                                         src="{{ asset('media/leadership/felix-fouache.jpg') }}"
                                         alt="Félix Fouache"
                                     />
                                 </div>
-                                <div class="ring-dandelion-500 relative inline-block h-16 w-16 flex-none overflow-hidden rounded-full ring-4 md:h-20 md:w-20">
+                                <div class="relative inline-block h-16 w-16 flex-none overflow-hidden rounded-full ring-4 ring-dandelion-500 md:h-20 md:w-20">
                                     <img
                                         class="h-full w-full object-cover"
                                         src="{{ asset('media/leadership/julien-thomasson.jpg') }}"
@@ -288,28 +288,28 @@
                             </div>
                         </div>
                         <div class="flex justify-center -space-x-3">
-                            <div class="ring-dandelion-500 relative inline-block h-16 w-16 flex-none overflow-hidden rounded-full ring-4 md:h-20 md:w-20">
+                            <div class="relative inline-block h-16 w-16 flex-none overflow-hidden rounded-full ring-4 ring-dandelion-500 md:h-20 md:w-20">
                                 <img
                                     class="h-full w-full object-cover"
                                     src="{{ asset('media/leadership/tom-guedj.jpg') }}"
                                     alt="Tom Guedj"
                                 />
                             </div>
-                            <div class="ring-dandelion-500 relative inline-block h-16 w-16 flex-none overflow-hidden rounded-full ring-4 md:h-20 md:w-20">
+                            <div class="relative inline-block h-16 w-16 flex-none overflow-hidden rounded-full ring-4 ring-dandelion-500 md:h-20 md:w-20">
                                 <img
                                     class="h-full w-full object-cover"
                                     src="{{ asset('media/leadership/paul-viviant.jpg') }}"
                                     alt="Paul Viviant"
                                 />
                             </div>
-                            <div class="ring-dandelion-500 relative inline-block h-16 w-16 flex-none overflow-hidden rounded-full ring-4 md:h-20 md:w-20">
+                            <div class="relative inline-block h-16 w-16 flex-none overflow-hidden rounded-full ring-4 ring-dandelion-500 md:h-20 md:w-20">
                                 <img
                                     class="h-full w-full object-cover"
                                     src="{{ asset('media/leadership/theophile-pellissier.jpg') }}"
                                     alt="Théophile Pellissier"
                                 />
                             </div>
-                            <div class="ring-dandelion-500 relative inline-block h-16 w-16 flex-none overflow-hidden rounded-full ring-4 md:h-20 md:w-20">
+                            <div class="relative inline-block h-16 w-16 flex-none overflow-hidden rounded-full ring-4 ring-dandelion-500 md:h-20 md:w-20">
                                 <img
                                     class="h-full w-full object-cover"
                                     src="{{ asset('media/leadership/morgane-maillet.jpg') }}"
