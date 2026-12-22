@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\ClassCourse;
 use App\Models\Concerns\Approvable;
 use App\Models\Concerns\HasAppAccess;
+use App\Models\Concerns\HasMandates;
 use App\Models\Concerns\HasRole;
 use App\Models\Concerns\Recoverable;
 use App\Observers\UserObserver;
@@ -51,6 +52,7 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, OAu
     use Billable;
     use HasAppAccess;
     use HasFactory;
+    use HasMandates;
     use HasOneTimePasswords;
     use HasRole;
     use Notifiable;
