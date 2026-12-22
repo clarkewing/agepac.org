@@ -3,7 +3,7 @@
 <div {{ $attributes }}>
     <dt class="space-y-5">
         @isset($icon)
-            <div class="bg-vermilion-400 flex h-12 w-12 items-center justify-center rounded-md text-white">
+            <div class="flex h-12 w-12 items-center justify-center rounded-md bg-vermilion-400 text-white">
                 {{ $icon }}
             </div>
         @endisset

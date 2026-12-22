@@ -52,7 +52,7 @@
                             href="{{ route('public.epl.selection') }}"
                             class="-m-3 flex items-start rounded-lg p-3 transition duration-150 ease-in-out hover:bg-gray-50"
                         >
-                            <x-heroicon-o-users class="text-wedgewood-500 h-6 w-6 shrink-0" />
+                            <x-heroicon-o-users class="h-6 w-6 shrink-0 text-wedgewood-500" />
                             <div class="ml-4">
                                 <p class="text-base font-medium text-gray-900">La Sélection</p>
                                 <p class="mt-1 text-sm text-gray-500">
@@ -65,7 +65,7 @@
                             href="{{ route('public.epl.training') }}"
                             class="-m-3 flex items-start rounded-lg p-3 transition duration-150 ease-in-out hover:bg-gray-50"
                         >
-                            <x-heroicon-o-academic-cap class="text-wedgewood-500 h-6 w-6 shrink-0" />
+                            <x-heroicon-o-academic-cap class="h-6 w-6 shrink-0 text-wedgewood-500" />
                             <div class="ml-4">
                                 <p class="text-base font-medium text-gray-900">La Formation</p>
                                 <p class="mt-1 text-sm text-gray-500">
@@ -113,7 +113,7 @@
                             href="{{ route('public.association.about') }}"
                             class="-m-3 flex items-start rounded-lg p-3 transition duration-150 ease-in-out hover:bg-gray-50"
                         >
-                            <x-heroicon-o-building-library class="text-wedgewood-500 h-6 w-6 shrink-0" />
+                            <x-heroicon-o-building-library class="h-6 w-6 shrink-0 text-wedgewood-500" />
                             <div class="ml-4">
                                 <p class="text-base font-medium text-gray-900">Qui sommes-nous ?</p>
                                 <p class="mt-1 text-sm text-gray-500">
@@ -126,7 +126,7 @@
                             href="{{ route('public.association.team') }}"
                             class="-m-3 flex items-start rounded-lg p-3 transition duration-150 ease-in-out hover:bg-gray-50"
                         >
-                            <x-heroicon-o-user-group class="text-wedgewood-500 h-6 w-6 shrink-0" />
+                            <x-heroicon-o-user-group class="h-6 w-6 shrink-0 text-wedgewood-500" />
                             <div class="ml-4">
                                 <p class="text-base font-medium text-gray-900">Notre équipe</p>
                                 <p class="mt-1 text-sm text-gray-500">

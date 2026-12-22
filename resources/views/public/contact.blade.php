@@ -50,7 +50,7 @@
                                     <dt class="sr-only">Webpage</dt>
                                     <dd>
                                         <a
-                                            class="text-wedgewood-500 font-medium hover:underline"
+                                            class="font-medium text-wedgewood-500 hover:underline"
                                             href="{{ route('public.press') }}"
                                         >
                                             En savoir plus <span aria-hidden="true">&rarr;</span>

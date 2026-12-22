@@ -46,8 +46,8 @@
                 <main class="mx-auto mt-10 max-w-7xl px-4 sm:mt-12 sm:px-6 md:mt-16 lg:mt-20 lg:px-8 xl:mt-28">
                     <div class="sm:text-center lg:text-left">
                         <h1 class="text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl md:text-6xl">
-                            <span class="text-universe block xl:inline">L’association des</span>
-                            <span class="text-wedgewood-500 block xl:inline">Élèves Pilotes de Ligne</span>
+                            <span class="block text-universe xl:inline">L’association des</span>
+                            <span class="block text-wedgewood-500 xl:inline">Élèves Pilotes de Ligne</span>
                         </h1>
                         <p class="mt-3 text-base text-gray-500 sm:mx-auto sm:mt-5 sm:max-w-xl sm:text-lg md:mt-5 md:text-xl lg:mx-0">
                             L’AGEPAC est l’Association Générale des Élèves Pilotes de l’Aviation Civile. Cette
@@ -58,7 +58,7 @@
                             <div class="rounded-md shadow-sm">
                                 <a
                                     href="{{ route('public.association.about') }}"
-                                    class="bg-wedgewood-600 hover:bg-wedgewood-700 flex w-full items-center justify-center rounded-md border border-transparent px-8 py-3 text-base font-medium text-white md:px-10 md:py-4 md:text-lg"
+                                    class="flex w-full items-center justify-center rounded-md border border-transparent bg-wedgewood-600 px-8 py-3 text-base font-medium text-white hover:bg-wedgewood-700 md:px-10 md:py-4 md:text-lg"
                                 >
                                     En savoir plus
                                 </a>
@@ -87,13 +87,13 @@
         <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:flex lg:items-center lg:justify-between lg:px-8 lg:py-16">
             <h2 class="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
                 <span class="block">Ancien élève ? Encore en formation ?</span>
-                <span class="text-wedgewood-600 block">Découvrez notre espace membres !</span>
+                <span class="block text-wedgewood-600">Découvrez notre espace membres !</span>
             </h2>
             <div class="mt-8 flex lg:mt-0 lg:shrink-0">
                 <div class="inline-flex rounded-md shadow-sm">
                     <a
                         href="{{ route('dashboard') }}"
-                        class="bg-wedgewood-600 hover:bg-wedgewood-700 inline-flex items-center justify-center rounded-md border border-transparent px-5 py-3 text-base font-medium text-white"
+                        class="inline-flex items-center justify-center rounded-md border border-transparent bg-wedgewood-600 px-5 py-3 text-base font-medium text-white hover:bg-wedgewood-700"
                     >
                         Rejoignez-nous
                     </a>
@@ -112,8 +112,8 @@
                     <div class="sm:text-center md:mx-auto md:max-w-2xl lg:col-span-6 lg:text-left">
                         <h1>
                             <span class="mt-1 block text-4xl font-extrabold tracking-tight sm:text-5xl xl:text-6xl">
-                                <span class="text-universe block xl:inline">Des pilotes</span>
-                                <span class="text-vermilion-400 block xl:inline">formés pour exceller</span>
+                                <span class="block text-universe xl:inline">Des pilotes</span>
+                                <span class="block text-vermilion-400 xl:inline">formés pour exceller</span>
                             </span>
                         </h1>
                         <p class="mt-3 text-base text-gray-500 sm:mt-5 sm:text-xl lg:text-lg xl:text-xl">
@@ -126,7 +126,7 @@
                             <div class="rounded-md shadow-sm">
                                 <a
                                     href="{{ route('public.epl.training') }}"
-                                    class="bg-vermilion-400 hover:bg-vermilion-500 flex w-full items-center justify-center rounded-md border border-transparent px-8 py-3 text-base font-medium text-white md:px-10 md:py-4 md:text-lg"
+                                    class="flex w-full items-center justify-center rounded-md border border-transparent bg-vermilion-400 px-8 py-3 text-base font-medium text-white hover:bg-vermilion-500 md:px-10 md:py-4 md:text-lg"
                                 >
                                     La Formation
                                 </a>
@@ -134,7 +134,7 @@
                             <div class="mt-3 sm:mt-0 sm:ml-3">
                                 <a
                                     href="{{ route('public.epl.selection') }}"
-                                    class="text-vermilion-700 bg-vermilion-100 hover:bg-vermilion-200 flex w-full items-center justify-center rounded-md border border-transparent px-8 py-3 text-base font-medium md:px-10 md:py-4 md:text-lg"
+                                    class="flex w-full items-center justify-center rounded-md border border-transparent bg-vermilion-100 px-8 py-3 text-base font-medium text-vermilion-700 hover:bg-vermilion-200 md:px-10 md:py-4 md:text-lg"
                                 >
                                     Le Concours
                                 </a>
@@ -179,12 +179,12 @@
                             src="{{ asset('media/big-group-be58.jpg') }}"
                             alt="Large group of EPLs posing in front of a Beechcraft Baron 58"
                         />
-                        <div class="bg-wedgewood-700 absolute inset-0" style="mix-blend-mode: multiply"></div>
+                        <div class="absolute inset-0 bg-wedgewood-700" style="mix-blend-mode: multiply"></div>
                     </div>
                     <div class="relative px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-32">
                         <h1 class="text-center text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
                             <span class="block text-white">Prêts à contribuer à</span>
-                            <span class="text-vermilion-400 block">votre opération</span>
+                            <span class="block text-vermilion-400">votre opération</span>
                         </h1>
                         <p class="mx-auto mt-6 max-w-lg text-center text-xl text-gray-200 sm:max-w-3xl">
                             Les EPL sont extrêmement polyvalents. Formés pour évoluer dans des cockpits de toute taille,
@@ -194,7 +194,7 @@
                             <div class="space-y-4 sm:mx-auto">
                                 <a
                                     href="mailto:recruitment@agepac.org"
-                                    class="text-universe hover:bg-wedgewood-50 flex items-center justify-center rounded-md border border-transparent bg-white px-4 py-3 text-base font-medium shadow-xs sm:px-8"
+                                    class="flex items-center justify-center rounded-md border border-transparent bg-white px-4 py-3 text-base font-medium text-universe shadow-xs hover:bg-wedgewood-50 sm:px-8"
                                 >
                                     Nous recruter
                                 </a>

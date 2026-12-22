@@ -35,7 +35,7 @@
         <div class="relative px-4 sm:px-6 lg:px-8">
             <div class="mx-auto max-w-prose text-lg">
                 <h1>
-                    <span class="text-wedgewood-500 block text-center text-base font-semibold tracking-wide uppercase">
+                    <span class="block text-center text-base font-semibold tracking-wide text-wedgewood-500 uppercase">
                         Juridique
                     </span>
                     <span class="mt-2 block text-center text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
@@ -44,7 +44,7 @@
                 </h1>
             </div>
 
-            <div class="prose prose-cyan prose-lg mx-auto mt-12 text-gray-500">
+            <div class="mx-auto prose prose-lg mt-12 text-gray-500 prose-cyan">
                 {!! Str::markdown($document->getContent()) !!}
             </div>
         </div>

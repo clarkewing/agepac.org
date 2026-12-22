@@ -20,7 +20,7 @@
             @if ($header->attributes->has('raw'))
                 <header {{ $header->attributes->merge(['class' => 'bg-white']) }}>{{ $header }}</header>
             @elseif ($header->attributes->has('backdrop'))
-                <header class="bg-wedgewood-500 relative pb-24 sm:pb-32">
+                <header class="relative bg-wedgewood-500 pb-24 sm:pb-32">
                     <div class="absolute inset-0">
                         <img
                             class="h-full w-full object-cover saturate-0"
@@ -28,7 +28,7 @@
                             alt="{{ $header->attributes->get('alt') }}"
                         />
                         <div
-                            class="from-wedgewood-500 absolute inset-0 bg-linear-to-l to-cyan-700 mix-blend-multiply"
+                            class="absolute inset-0 bg-linear-to-l from-wedgewood-500 to-cyan-700 mix-blend-multiply"
                             aria-hidden="true"
                         ></div>
                     </div>
