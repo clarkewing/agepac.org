@@ -5,6 +5,9 @@
     face centered and the eyes about 35% down. On mobile the photo is enlarged from
     its left edge, which moves the face right and clears room for the name; from
     `sm` up the same photo is cropped to a centered portrait.
+
+    The text over the photo needs an explicit width: with `inset-x-0`, Safari lets
+    the aspect ratio shrink it to its content, leaving the name near the top.
 --}}
 <li>
     <div class="relative space-y-4 sm:grid sm:grid-cols-3 sm:gap-6 sm:space-y-0 lg:gap-8">
@@ -25,7 +28,7 @@
         </div>
         <div class="sm:col-span-2">
             <div class="space-y-4">
-                <div class="text-lg leading-6 font-medium max-sm:absolute max-sm:inset-x-0 max-sm:top-0 max-sm:flex max-sm:aspect-4/3 max-sm:flex-col max-sm:justify-end max-sm:pr-[30%] max-sm:pb-4 max-sm:pl-4 max-sm:text-white max-sm:text-shadow-xs">
+                <div class="text-lg leading-6 font-medium max-sm:absolute max-sm:top-0 max-sm:left-0 max-sm:flex max-sm:aspect-4/3 max-sm:w-full max-sm:flex-col max-sm:justify-end max-sm:pr-[30%] max-sm:pb-4 max-sm:pl-4 max-sm:text-white max-sm:text-shadow-xs">
                     <h3 class="mb-1 max-sm:mb-1.5 max-sm:flex max-sm:flex-wrap max-sm:items-baseline max-sm:gap-x-2 max-sm:gap-y-0.5 max-sm:font-semibold">
                         {{ $name }}
                         <span class="text-xs font-medium whitespace-nowrap text-white/80 sm:hidden">{{ $promotion }}</span>
