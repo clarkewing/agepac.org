@@ -1,17 +1,5 @@
 @blaze
 
-@php
-    if (! isset($photo) || empty($photo)) {
-        $slugPhotoPath = 'media/leadership/'.Str::of($name)->slug().'.jpg';
-
-        if (File::exists(public_path($slugPhotoPath))) {
-            $photo = asset($slugPhotoPath);
-        } else {
-            $photo = asset('media/pilot-placeholder.svg');
-        }
-    }
-@endphp
-
 <li>
     <div class="space-y-4">
         <div class="mx-auto h-20 w-20 overflow-hidden rounded-full lg:h-24 lg:w-24">
@@ -20,7 +8,7 @@
         <div class="space-y-2">
             <div class="text-xs font-medium lg:text-sm">
                 <h3>{{ $name }}</h3>
-                <p class="text-wedgewood-500">{!! $title !!}</p>
+                <p class="text-wedgewood-500">{{ $title }}</p>
             </div>
         </div>
     </div>

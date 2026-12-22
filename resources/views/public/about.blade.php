@@ -231,92 +231,18 @@
                             Rencontrez notre équipe
                         </h2>
                     </div>
-                    <div class="mt-12 justify-center -space-y-4 md:space-y-0 md:-space-x-3 lg:flex">
-                        <div class="justify-center -space-y-4 sm:flex sm:space-y-0 sm:-space-x-3">
-                            <div class="flex justify-center -space-x-3">
-                                <div class="relative inline-block h-16 w-16 flex-none overflow-hidden rounded-full ring-4 ring-dandelion-500 md:h-20 md:w-20">
-                                    <img
-                                        class="h-full w-full object-cover"
-                                        src="{{ asset('media/leadership/hugo-clarke-wing.jpg') }}"
-                                        alt="Hugo Clarke-Wing"
-                                    />
-                                </div>
-                                <div class="relative inline-block h-16 w-16 flex-none overflow-hidden rounded-full ring-4 ring-dandelion-500 md:h-20 md:w-20">
-                                    <img
-                                        class="h-full w-full object-cover"
-                                        src="{{ asset('media/leadership/jeff-mhanna.jpg') }}"
-                                        alt="Jeff Mhanna"
-                                    />
-                                </div>
-                                <div class="relative inline-block h-16 w-16 flex-none overflow-hidden rounded-full ring-4 ring-dandelion-500 md:h-20 md:w-20">
-                                    <img
-                                        class="h-full w-full object-cover"
-                                        src="{{ asset('media/leadership/adrian-lucq-bibiloni.jpg') }}"
-                                        alt="Adrián Lucq-Bibiloni"
-                                    />
-                                </div>
-                            </div>
-                            <div class="flex justify-center -space-x-3">
-                                <div class="relative inline-block h-16 w-16 flex-none overflow-hidden rounded-full ring-4 ring-dandelion-500 md:h-20 md:w-20">
-                                    <img
-                                        class="h-full w-full object-cover"
-                                        src="{{ asset('media/leadership/slim-khouadja.jpg') }}"
-                                        alt="Slim Khouadja"
-                                    />
-                                </div>
-                                <div class="relative inline-block h-16 w-16 flex-none overflow-hidden rounded-full ring-4 ring-dandelion-500 md:h-20 md:w-20">
-                                    <img
-                                        class="h-full w-full object-cover"
-                                        src="{{ asset('media/leadership/marek-madl.jpg') }}"
-                                        alt="Marek Mádl"
-                                    />
-                                </div>
-                                <div class="relative inline-block h-16 w-16 flex-none overflow-hidden rounded-full ring-4 ring-dandelion-500 md:h-20 md:w-20">
-                                    <img
-                                        class="h-full w-full object-cover"
-                                        src="{{ asset('media/leadership/felix-fouache.jpg') }}"
-                                        alt="Félix Fouache"
-                                    />
-                                </div>
-                                <div class="relative inline-block h-16 w-16 flex-none overflow-hidden rounded-full ring-4 ring-dandelion-500 md:h-20 md:w-20">
-                                    <img
-                                        class="h-full w-full object-cover"
-                                        src="{{ asset('media/leadership/julien-thomasson.jpg') }}"
-                                        alt="Julien Thomasson"
-                                    />
-                                </div>
-                            </div>
-                        </div>
-                        <div class="flex justify-center -space-x-3">
-                            <div class="relative inline-block h-16 w-16 flex-none overflow-hidden rounded-full ring-4 ring-dandelion-500 md:h-20 md:w-20">
+                    {{-- Bureau photos are 4:3 with a small, high face: enlarge them from the top to fill the circle. --}}
+                    <div class="mt-12 text-center text-balance">
+                        @foreach ($board as $mandate)
+                            <div class="relative -mx-2 -my-1 inline-block size-16 overflow-hidden rounded-full align-top ring-4 ring-dandelion-500 md:size-20">
                                 <img
-                                    class="h-full w-full object-cover"
-                                    src="{{ asset('media/leadership/tom-guedj.jpg') }}"
-                                    alt="Tom Guedj"
+                                    class="size-full origin-top scale-135 object-cover object-top"
+                                    src="{{ $mandate->photoUrl() }}"
+                                    alt="{{ $mandate->user->name }}"
+                                    loading="lazy"
                                 />
                             </div>
-                            <div class="relative inline-block h-16 w-16 flex-none overflow-hidden rounded-full ring-4 ring-dandelion-500 md:h-20 md:w-20">
-                                <img
-                                    class="h-full w-full object-cover"
-                                    src="{{ asset('media/leadership/paul-viviant.jpg') }}"
-                                    alt="Paul Viviant"
-                                />
-                            </div>
-                            <div class="relative inline-block h-16 w-16 flex-none overflow-hidden rounded-full ring-4 ring-dandelion-500 md:h-20 md:w-20">
-                                <img
-                                    class="h-full w-full object-cover"
-                                    src="{{ asset('media/leadership/theophile-pellissier.jpg') }}"
-                                    alt="Théophile Pellissier"
-                                />
-                            </div>
-                            <div class="relative inline-block h-16 w-16 flex-none overflow-hidden rounded-full ring-4 ring-dandelion-500 md:h-20 md:w-20">
-                                <img
-                                    class="h-full w-full object-cover"
-                                    src="{{ asset('media/leadership/morgane-maillet.jpg') }}"
-                                    alt="Morgane Maillet"
-                                />
-                            </div>
-                        </div>
+                        @endforeach
                     </div>
                 </div>
             </div>

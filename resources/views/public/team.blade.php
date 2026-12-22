@@ -30,15 +30,16 @@
                     role="list"
                     class="space-y-12 lg:grid lg:grid-cols-2 lg:items-start lg:space-y-0 lg:gap-x-8 lg:gap-y-12"
                 >
-                    @foreach (config('public-site.board') as $boardMember)
+                    @foreach ($board as $mandate)
                         <x-public::leadership.card-detailed
-                            name="{{ $boardMember['name'] }}"
-                            title="{{ $boardMember['title'] }}"
-                            promotion="{{ $boardMember['promotion'] }}"
-                            job="{{ $boardMember['job'] }}"
-                            linkedin-url="{{ $boardMember['linkedin'] }}"
+                            :name="$mandate->user->name"
+                            :title="$mandate->position"
+                            :promotion="$mandate->user->shortClass()"
+                            :job="$mandate->job"
+                            :linkedin-url="$mandate->linkedin_url"
+                            :photo="$mandate->photoUrl()"
                         >
-                            <x-slot name="description">{{ $boardMember['bio'] }}</x-slot>
+                            <x-slot name="description">{{ $mandate->bio }}</x-slot>
                         </x-public::leadership.card-detailed>
                     @endforeach
                 </ul>
@@ -59,11 +60,11 @@
                     role="list"
                     class="mx-auto grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-4 md:gap-x-6 lg:gap-x-8 lg:gap-y-12 xl:grid-cols-6"
                 >
-                    @foreach (config('public-site.council') as $councilMember)
+                    @foreach ($council as $mandate)
                         <x-public::leadership.card-simple
-                            name="{{ $councilMember['name'] }}"
-                            title="{!! $councilMember['title'] !!}"
-                            photo="{{ $councilMember['photo'] ?? '' }}"
+                            :name="$mandate->user->name"
+                            :title="$mandate->position"
+                            :photo="$mandate->photoUrl()"
                         />
                     @endforeach
                 </ul>

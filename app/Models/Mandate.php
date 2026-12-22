@@ -4,6 +4,8 @@ namespace App\Models;
 
 use App\Enums\GoverningBody;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -39,7 +41,8 @@ class Mandate extends Model
         // A mandate joins the end of its governing body, whether new or moved there.
         static::saving(function (Mandate $mandate): void {
             if ($mandate->isDirty('governing_body') && ! $mandate->isDirty('sort_order')) {
-                $mandate->sort_order = static::query()->where('governing_body', $mandate->governing_body)->max('sort_order') + 1;
+                $mandate->sort_order = static::query()->where('governing_body', $mandate->governing_body)->max('sort_order') +
+                                       1;
             }
         });
 
@@ -68,6 +71,25 @@ class Mandate extends Model
     }
 
     /**
+     * The members of a governing body, in the order the public site shows them.
+     */
+    #[Scope]
+    protected function ofGoverningBody(Builder $query, GoverningBody $governingBody): void
+    {
+        $query->where('governing_body', $governingBody)->orderBy('sort_order');
+    }
+
+    /**
+     * The address of the photo, or of a placeholder when there is none.
+     */
+    public function photoUrl(): string
+    {
+        return is_null($this->photo_path)
+            ? asset('media/pilot-placeholder.svg')
+            : Storage::disk(static::PHOTO_DISK)->url($this->photo_path);
+    }
+
+    /**
      * @return string The path of the photo on the photo disk.
      */
     public static function storePhoto(Image $photo): string
@@ -78,8 +100,10 @@ class Mandate extends Model
 
     protected static function deletePhoto(?string $path): void
     {
-        if ($path !== null) {
-            Storage::disk(static::PHOTO_DISK)->delete($path);
+        if (is_null($path)) {
+            return;
         }
+
+        Storage::disk(static::PHOTO_DISK)->delete($path);
     }
 }

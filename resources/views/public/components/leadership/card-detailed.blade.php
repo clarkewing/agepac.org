@@ -1,17 +1,5 @@
 @blaze
 
-@php
-    if (! isset($photo)) {
-        $slugPhotoPath = 'media/leadership/'.Str::of($name)->slug().'.jpg';
-
-        if (File::exists(public_path($slugPhotoPath))) {
-            $photo = asset($slugPhotoPath);
-        } else {
-            $photo = asset('media/pilot-placeholder.svg');
-        }
-    }
-@endphp
-
 {{--
     Photos are framed for a 4:3 landscape source of at least 1600x1200, with the
     face centered and the eyes about 35% down. On mobile the photo is enlarged from
